@@ -8,7 +8,7 @@ if [ -n "$PBS_ARRAY_INDEX" ]; then
 else
     T=${T:-20000} #use the T passed in with qsub -v otherwise use 20000
 fi
-CUTOFF=5
+CUTOFF=${CUTOFF:-5}   # passed in with qsub -v, otherwise 5
 RUN_DIR="$HOME/MSci/runs/${MOL}_${T}ps_${CUTOFF}A"
 
 
