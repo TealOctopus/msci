@@ -41,6 +41,10 @@ MOLECULES = {
     },
 }
 
+# Amorphous Y6 film: same molecule as Y6, so same residue name ("Y6") and side chains.
+# Only the snapshots differ (Structures/AmorphousY6/).
+MOLECULES["AmorphousY6"] = MOLECULES["Y6"]
+
 
 def get_trim_params(which):
     """Return the lists the trimming script expects, in its original format."""

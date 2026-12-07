@@ -10,7 +10,6 @@ Run cell by cell in VS Code (# %% cells), or as a script.
 
 # %% imports
 import os
-
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -18,9 +17,7 @@ import matplotlib.pyplot as plt
 
 from scipy import stats                     # correlations, fits, distributions
 
-# scikit-learn: only needed once you start the ML part
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_absolute_error, r2_score
+
 
 
 RUN = 'Y6_20000ps_5A'
@@ -32,11 +29,6 @@ feats = pd.read_csv(os.path.join(run_dir, 'Ts_features.csv'))
 print(f"{len(both)} dimers in compare, {len(feats)} in features")
 
 # a bunch of stats
-
-
-# %% quick look
-print(both.columns.tolist())
-both.describe().T
 
 
 
@@ -143,7 +135,7 @@ data = both.merge(feats.drop(columns='dist'), on=['init', 'fin', 'fin_lattice'],
 
 use_log = False #boolean, use log scale or not
 min_dist, max_dist = None, None    # e.g. 3.0, 4.0  (Å); None = no cut
-min_T=1.
+min_T=10
 
 # dimers identified by (init, fin, fin_lattice)
 exclude = set()                    # dropped completely, e.g. {(101, 106, 23)}
@@ -165,7 +157,7 @@ if max_dist is not None: keep = keep & (data['dist'] <= max_dist)
 
 for carrier, title in zip(['h', 'e'], ['Holes', 'Electrons']):
     keep_c = keep
-    if min_T is not None: keep = keep & (data[f'T{carrier}_CP_meV'].abs() >= min_T)
+    if min_T is not None: keep_c = keep_c & (data[f'T{carrier}_CP_meV'].abs() >= min_T)
     
     df = data[keep_c]
     ids_keep = ids[keep_c] #an array of the kept ids

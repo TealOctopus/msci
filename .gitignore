@@ -31,3 +31,11 @@ MOsPBC/
 
 # ---- Scratch file overwritten for every molecule ----
 zindo_job.gjf
+
+# ---- Jupyter clutter ----
+.ipynb_checkpoints/
+.virtual_documents/
+
+# ---- Backups and regenerable plots ----
+*_backup_*
+Results_analysis/*.png
